@@ -261,13 +261,15 @@ body {
 
 .subcategory-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 4px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--hairline);
 }
 
 .subcategory-tab {
+  flex-shrink: 0;
   padding: 8px 14px;
   margin-bottom: -1px;
   border: none;
@@ -547,6 +549,9 @@ body {
     flex: 0 0 auto;
     flex-direction: row;
     align-items: center;
+    /* Only the logo and sign-out live here now — the category nav is
+       relocated (by JS) into #mobile-nav-slot below the header instead. */
+    justify-content: space-between;
     width: 100%;
     height: auto;
     position: static;
@@ -558,16 +563,7 @@ body {
     border-bottom: none;
     flex-shrink: 0;
   }
-  .side-menu-logo { height: 24px; }
-  .side-menu-nav {
-    flex: 1;
-    min-width: 0;
-    flex-direction: row;
-    margin-top: 0;
-    gap: 6px;
-    overflow-x: auto;
-  }
-  .category-tab { flex-shrink: 0; white-space: nowrap; padding: 10px 14px; }
+  .side-menu-logo { height: 32px; }
   .side-menu-spacer { display: none; }
   .side-menu-footer {
     flex-shrink: 0;
@@ -576,6 +572,58 @@ body {
   }
   .side-logout-btn span { display: none; }
   .side-logout-btn { width: auto; padding: 10px; border-radius: 50%; }
+
+  /* ── Header: hamburger (left) + centred XenTrack mark ── */
+  .topbar { position: relative; }
+  .mobile-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  /* ── Collapsible category panel, below the header ── */
+  .mobile-nav-slot {
+    display: block;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .mobile-nav-slot .side-menu-nav { display: none; }
+  .mobile-nav-slot.is-open .side-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 0;
+    padding: 12px 16px;
+  }
+  .mobile-nav-slot .category-tab {
+    width: 100%;
+    color: var(--ink-2);
+  }
+  .mobile-nav-slot .category-tab:hover {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  .mobile-nav-slot .category-tab.active {
+    background: #ECECF9;
+    border-color: transparent;
+    color: var(--b600);
+  }
+}
+
+@media (min-width: 1025px) {
+  /* Never shown on desktop — the nav lives in the sidebar there. */
+  .mobile-nav-toggle, .mobile-nav-slot { display: none; }
 }
 
 @media (max-width: 600px) {

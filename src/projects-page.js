@@ -253,8 +253,13 @@ export function renderProjectsPage(appEl, onLogout) {
 
       <div class="main-col">
         <header class="topbar">
+          <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open categories" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
           ${XENTRACK_LOGO_SVG}
         </header>
+
+        <div class="mobile-nav-slot" id="mobile-nav-slot"></div>
 
         <main class="projects-main">
           <div class="page-head">
@@ -282,6 +287,38 @@ export function renderProjectsPage(appEl, onLogout) {
   const bodyEl   = appEl.querySelector('#category-body');
   const input    = appEl.querySelector('#search-input');
   const noRes    = appEl.querySelector('#no-results');
+
+  // Below the sidebar's own `lg`-and-up breakpoint, the category nav is the
+  // same single <nav> element (no duplicate markup/listeners) — it just gets
+  // physically moved into a collapsible slot below the header, opened by the
+  // hamburger button, instead of sitting in the (now logo + sign-out only)
+  // top bar.
+  const sideMenuEl     = appEl.querySelector('.side-menu');
+  const sideMenuSpacer = appEl.querySelector('.side-menu-spacer');
+  const mobileNavSlot  = appEl.querySelector('#mobile-nav-slot');
+  const mobileNavToggle = appEl.querySelector('#mobile-nav-toggle');
+  const mobileNavQuery = window.matchMedia('(max-width: 1024px)');
+
+  function closeMobileNav() {
+    mobileNavSlot.classList.remove('is-open');
+    mobileNavToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function placeNavForViewport() {
+    if (mobileNavQuery.matches) {
+      if (tabsEl.parentElement !== mobileNavSlot) mobileNavSlot.appendChild(tabsEl);
+    } else {
+      if (tabsEl.parentElement !== sideMenuEl) sideMenuEl.insertBefore(tabsEl, sideMenuSpacer);
+      closeMobileNav();
+    }
+  }
+  placeNavForViewport();
+  mobileNavQuery.addEventListener('change', placeNavForViewport);
+
+  mobileNavToggle.addEventListener('click', () => {
+    const open = mobileNavSlot.classList.toggle('is-open');
+    mobileNavToggle.setAttribute('aria-expanded', String(open));
+  });
 
   function applySearch() {
     const q = input.value.trim().toLowerCase();
@@ -313,7 +350,7 @@ export function renderProjectsPage(appEl, onLogout) {
 
   tabsEl.addEventListener('click', (e) => {
     const btn = e.target.closest('.category-tab');
-    if (btn) showCategory(btn.dataset.cat);
+    if (btn) { showCategory(btn.dataset.cat); closeMobileNav(); }
   });
 
   bodyEl.addEventListener('click', (e) => {
