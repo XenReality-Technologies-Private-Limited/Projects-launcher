@@ -1,0 +1,347 @@
+:root {
+  --page-bg:    #f3f4f6;
+  --card-bg:    #ffffff;
+  --card-border:#e5e7eb;
+  --text-primary:#111827;
+  --text-muted: #6b7280;
+  --xr-navy:    #2E3192;
+  --shadow:     0 4px 24px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ── Header ── */
+.dash-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  gap: 4px;
+  background: var(--card-bg);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.header-xr-block { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0; flex-shrink: 0; }
+
+.header-logo-pill {
+  display: flex;
+  align-items: center;
+  background: var(--xr-navy);
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+.header-logo-pill img { height: 24px; width: auto; filter: brightness(0) invert(1); }
+
+.header-vdivider { width: 1px; height: 28px; background: #cbd5e1; flex-shrink: 0; }
+
+.header-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748b;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.header-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+
+.header-datetime { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.header-date     { font-size: 10.5px; color: #94a3b8; font-weight: 600; white-space: nowrap; }
+.header-time     { font-size: 12.5px; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.header-live-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(46,49,146,0.10); border-radius: 999px;
+  padding: 6px 13px; font-size: 12.5px; font-weight: 700; color: #2E3192; flex-shrink: 0;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+  flex-shrink: 0; animation: xr-pulse 2.2s infinite;
+}
+@keyframes xr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.header-signout {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #9ca3af;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0; padding: 0;
+}
+.header-signout:hover { background: #f3f4f6; color: #374151; }
+
+.header-customer-logo { height: 42px; max-width: 150px; width: auto; object-fit: contain; }
+
+/* ── Body ── */
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px 16px;
+}
+
+.wl-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+}
+
+/* ── Video (left) — gets the lion's share of the row's width; the sidebar
+   only needs enough to hold its stat row + two data cards legibly. ── */
+.video-card {
+  flex: 1.7 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.video-header {
+  flex: 0 0 auto;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--card-border);
+}
+.video-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.video-sub   { margin-top: 3px; font-size: 0.8rem; color: var(--text-muted); }
+
+.video-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  background: #eef0f3;
+  overflow: hidden;
+}
+
+.panel-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #eef0f3;
+}
+
+/* ── Sidebar (right): stat row + dwell time + packets ──
+   overflow-y is a safety net for short viewports / many people — the dwell
+   card itself no longer scrolls (see .dwell-card below), it just grows to
+   fit every row, so if that ever runs the sidebar taller than the window
+   the whole column scrolls instead of clipping silently. */
+.wl-sidebar {
+  flex: 1 1 0;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+/* ── Stat row (moved in from the top banner so it travels with the data
+   panel, leaving the video the full row height) ── */
+.wl-stats {
+  flex: 0 0 auto;
+  display: flex;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+}
+.wl-stat { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.wl-stat-icon { display: flex; margin-bottom: 2px; }
+.wl-stat-icon--people { color: var(--xr-navy); }
+.wl-stat-icon--clock  { color: #d97706; }
+.wl-stat-icon--packet { color: #059669; }
+.wl-stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.wl-stat-label { font-size: 0.74rem; color: var(--text-muted); }
+
+/* ── Shared data-card chrome (dwell time / packets) ── */
+.data-card {
+  flex: 1 1 200px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px 10px;
+}
+
+/* Sized to fit every row, not squeezed to an equal share of the sidebar
+   alongside the packets card — that's what forced it to scroll. */
+.dwell-card { flex: 0 0 auto; }
+
+.data-card-head {
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+}
+
+.data-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── Dwell time list ── */
+.dwell-col-head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Capped to ~6 rows so the card itself doesn't grow to swallow the packets
+   card's share of the sidebar — any rows beyond that scroll within the
+   list itself instead. */
+.dwell-list {
+  flex: 0 0 auto;
+  max-height: 225px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dwell-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.dwell-item:last-child { border-bottom: none; }
+.dwell-item:hover { background: #f8fafc; }
+
+.dwell-person {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.dwell-duration {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.dwell-duration--live { color: var(--xr-navy); }
+
+/* ── Packets opened ── */
+.packet-card { flex: 1 1 240px; }
+
+.packet-persons {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.packet-person { flex: 1; min-width: 0; }
+.packet-person-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.packet-person-count {
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0;
+  color: var(--text-primary);
+}
+.packet-person-count--green  { color: #059669; }
+.packet-person-count--indigo { color: #4f46e5; }
+.packet-person-count--amber  { color: #d97706; }
+.packet-person-count--pink   { color: #db2777; }
+
+.packet-person-sub  { font-size: 0.76rem; color: var(--text-muted); }
+.packet-person-rate { margin-top: 3px; font-size: 0.72rem; color: #9ca3af; }
+
+.packet-shares {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.packet-share-row { display: flex; flex-direction: column; gap: 5px; }
+.packet-share-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+.packet-share-label span:last-child { font-weight: 700; }
+
+.packet-share-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.packet-share-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.packet-share-fill--green  { background: #10b981; }
+.packet-share-fill--indigo { background: #6366f1; }
+.packet-share-fill--amber  { background: #f59e0b; }
+.packet-share-fill--pink   { background: #ec4899; }
+
+.activity-empty {
+  padding: 8px 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Short viewports: shrink the chrome before anything has to scroll. */
+@media (max-height: 720px) {
+  .content { padding: 10px 14px 12px; }
+  .wl-main { gap: 10px; }
+  .wl-stat-value { font-size: 1.3rem; }
+}
