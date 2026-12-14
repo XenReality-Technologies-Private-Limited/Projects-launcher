@@ -78,6 +78,7 @@ const CATEGORIES = [
         prefix: null,
         items: [
           { name: 'Rasoi King', url: '/rasoiKing/', logo: 'https://d2uimaqek2eby3.cloudfront.net/Rasoi/Rasoi_King_Logo.png' },
+          { name: 'Wastelink',  url: '/wastelink/', logo: 'https://d2uimaqek2eby3.cloudfront.net/Wastelink/Wastelink_Logo.png' },
         ],
       },
     ],

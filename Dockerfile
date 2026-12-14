@@ -134,6 +134,12 @@ RUN cd pocs/hiliteMallParking && npm install --prefer-offline
 COPY pocs/hiliteMallParking/ ./pocs/hiliteMallParking/
 RUN cd pocs/hiliteMallParking && npm run build
 
+# ── wastelink ──
+COPY pocs/wastelink/package*.json ./pocs/wastelink/
+RUN cd pocs/wastelink && npm install --prefer-offline
+COPY pocs/wastelink/ ./pocs/wastelink/
+RUN cd pocs/wastelink && npm run build
+
 
 # ── instructions (static HTML, no build step) ──
 COPY pocs/instructions/ ./pocs/instructions/
@@ -163,6 +169,7 @@ RUN mkdir -p _deploy && \
     cp -r pocs/majesticMaharaja/dist _deploy/majesticMaharaja && \
     cp -r pocs/rasoiKing/dist    _deploy/rasoiKing && \
     cp -r pocs/hiliteMallParking/dist _deploy/hiliteMallParking && \
+    cp -r pocs/wastelink/dist    _deploy/wastelink && \
     cp -r pocs/instructions      _deploy/instructions && \
     cp -r pocs/label-studio-projects _deploy/label-studio-projects
 
