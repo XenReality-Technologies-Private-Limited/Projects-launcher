@@ -163,17 +163,17 @@ export function renderDashboard(appEl, { videoUrl }, { dwellTime, packetEvents, 
       return;
     }
 
-    const completed = visible.filter((r) => t >= r.exitSeconds);
-    avgDwellEl.textContent = completed.length
-      ? fmtDuration(completed.reduce((sum, r) => sum + r.dwellSeconds, 0) / completed.length)
-      : '—';
+    const liveDwell = (r) => (t >= r.exitSeconds ? r.dwellSeconds : t - r.entrySeconds);
+    avgDwellEl.textContent = fmtDuration(
+      visible.reduce((sum, r) => sum + liveDwell(r), 0) / visible.length
+    );
 
     dwellListEl.innerHTML = visible.map((r) => {
       const done = t >= r.exitSeconds;
       return `
         <li class="dwell-item" data-seek="${r.entrySeconds}">
           <span class="dwell-person">Person ${r.personId}</span>
-          <span class="dwell-duration${done ? '' : ' dwell-duration--live'}">${fmtDuration(done ? r.dwellSeconds : t - r.entrySeconds)}</span>
+          <span class="dwell-duration${done ? '' : ' dwell-duration--live'}">${fmtDuration(liveDwell(r))}</span>
         </li>`;
     }).join('');
   }
