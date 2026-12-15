@@ -79,7 +79,7 @@ export function renderDashboard(appEl, { videoUrl }, { dwellTime, packetEvents, 
             <div class="wl-stat">
               <span class="wl-stat-icon wl-stat-icon--people">${PEOPLE_ICON}</span>
               <div class="wl-stat-value" id="people-count">&mdash;</div>
-              <div class="wl-stat-label">People detected</div>
+              <div class="wl-stat-label">People detected on belt</div>
             </div>
             <div class="wl-stat">
               <span class="wl-stat-icon wl-stat-icon--clock">${CLOCK_ICON}</span>
@@ -89,7 +89,7 @@ export function renderDashboard(appEl, { videoUrl }, { dwellTime, packetEvents, 
             <div class="wl-stat">
               <span class="wl-stat-icon wl-stat-icon--packet">${PACKET_ICON}</span>
               <div class="wl-stat-value" id="total-packets">0</div>
-              <div class="wl-stat-label">Packets opened</div>
+              <div class="wl-stat-label">Total Packets opened</div>
             </div>
           </div>
 
